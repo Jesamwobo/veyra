@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Unbounded, Manrope } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
+const display = Unbounded({ subsets: ["latin"], variable: "--font-display" });
+const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "Veyra",
   description: "Make progress. Earn value. Help others. Build together.",
   manifest: "/manifest.webmanifest",
 };
-export const viewport: Viewport = { themeColor: "#15171F" };
+export const viewport: Viewport = { themeColor: "#0B1030" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

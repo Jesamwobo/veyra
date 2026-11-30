@@ -15,8 +15,8 @@ export default async function FeedPage() {
   ]);
   return (
     <>
-      <h1 className="font-display text-3xl font-bold tracking-tight">Activity</h1>
-      <p className="mt-1 text-ink/60">Cheer people on, or send them some VYR.</p>
+      <h1 className="font-display text-2xl font-bold">District feed</h1>
+      <p className="mt-1 text-sm text-mist">Cheer people on, or send them some VYR.</p>
       <FeedList initial={(feed.data ?? []) as FeedItem[]} me={me.data?.username ?? ""} />
     </>
   );

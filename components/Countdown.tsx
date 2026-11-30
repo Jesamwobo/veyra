@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { fmtDeadline, timeLeft } from "@/lib/time";
 
-/** Shows time left + the exact deadline. Renders after mount to avoid server/browser time mismatch. */
-export default function Countdown({ deadline }: { deadline: string }) {
+/** Time left plus the exact deadline. Renders after mount to avoid server/browser clock mismatch. */
+export default function Countdown({ deadline, tone = "dark" }: { deadline: string; tone?: "dark" | "light" }) {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -14,9 +14,11 @@ export default function Countdown({ deadline }: { deadline: string }) {
 
   if (now === null) return <span className="invisible">Due soon</span>;
   const t = timeLeft(deadline, now);
+  const hot = t.overdue || t.urgent;
+  const cls = hot ? (tone === "light" ? "font-extrabold text-badd" : "font-extrabold text-bad") : tone === "light" ? "font-bold text-cardink/70" : "font-bold text-mist";
   return (
-    <span className={t.overdue || t.urgent ? "font-semibold text-rose" : ""}>
-      {t.text} <span className="font-normal text-ink/50">({fmtDeadline(deadline)})</span>
+    <span className={cls}>
+      {t.text} <span className="font-medium opacity-70">({fmtDeadline(deadline)})</span>
     </span>
   );
 }

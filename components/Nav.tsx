@@ -1,20 +1,27 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
+const ICONS: Record<string, React.ReactNode> = {
+  home: <path d="M3 11l9-8 9 8v10H3z" />,
+  quests: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6" /></>,
+  arena: <path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" />,
+  feed: <path d="M4 5h16v11H9l-5 4z" />,
+  me: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-5 4-7 8-7s7 2 8 7" /></>,
+};
+
 const links = [
-  { href: "/dashboard", label: "Home" },
-  { href: "/tasks", label: "Tasks" },
-  { href: "/send", label: "Send" },
-  { href: "/feed", label: "Feed" },
-  { href: "/leaderboard", label: "Top" },
+  { href: "/dashboard", label: "Home", icon: "home" },
+  { href: "/quests", label: "Quests", icon: "quests" },
+  { href: "/leaderboard", label: "Arena", icon: "arena" },
+  { href: "/feed", label: "Feed", icon: "feed" },
+  { href: "/me", label: "Me", icon: "me" },
 ];
 
-export default function Nav({ username }: { username: string }) {
+export default function Nav() {
   const path = usePathname();
-  const router = useRouter();
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -28,38 +35,23 @@ export default function Nav({ username }: { username: string }) {
     return () => { alive = false; clearInterval(t); };
   }, [path]);
 
-  async function signOut() {
-    await createClient().auth.signOut();
-    router.push("/login");
-    router.refresh();
-  }
-
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
-      <div className="mx-auto max-w-2xl px-4 pt-3">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-display text-xl font-bold tracking-tight">Veyra</span>
-          <span className="flex min-w-0 items-center gap-3 text-xs text-ink/60">
-            <span className="truncate">@{username}</span>
-            <button onClick={signOut} className="shrink-0 font-semibold text-ink/70 underline-offset-2 hover:underline">Sign out</button>
-          </span>
-        </div>
-        <nav className="mt-2 grid grid-cols-5 gap-1 pb-2" aria-label="Main">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={path === l.href ? "page" : undefined}
-              className={`rounded-lg py-2.5 text-center text-[13px] font-medium transition sm:text-sm ${path === l.href ? "bg-ink text-white" : "text-ink/70 hover:bg-line/60"}`}
-            >
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-[#0F1540]/95 backdrop-blur" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="mx-auto grid max-w-xl grid-cols-5 px-2 pt-1.5">
+        {links.map((l) => {
+          const on = path === l.href || (l.href !== "/dashboard" && path.startsWith(l.href));
+          return (
+            <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined}
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-extrabold ${on ? "text-cloud" : "text-mist"}`}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={on ? "#A895FF" : "#A9B0DD"} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">{ICONS[l.icon]}</svg>
               {l.label}
-              {l.href === "/tasks" && count > 0 && (
-                <span className="ml-1 rounded-full bg-rose px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">{count}</span>
+              {l.href === "/quests" && count > 0 && (
+                <span className="absolute right-[22%] top-1.5 min-w-[18px] rounded-full bg-soc px-1 text-center text-[11px] font-extrabold leading-[18px] text-night">{count}</span>
               )}
             </Link>
-          ))}
-        </nav>
+          );
+        })}
       </div>
-    </header>
+    </nav>
   );
 }

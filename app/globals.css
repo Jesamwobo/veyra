@@ -3,38 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-paper font-body text-ink antialiased; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-iris; }
+  body { @apply bg-night font-body text-cloud antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-soc; }
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-iris text-white hover:bg-[#3d28c9]; }
-  .btn-mint { @apply btn bg-mint text-white hover:bg-[#12805a]; }
-  .btn-ghost { @apply btn text-ink/70 hover:bg-line/60; }
-  .input { @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-base sm:text-sm placeholder:text-ink/40 focus:border-iris focus:outline-none; }
-  .label { @apply mb-1.5 block text-sm font-medium text-ink/80; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center rounded-[14px] px-4 text-sm font-extrabold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-xpd text-white hover:bg-[#4a2fd6]; }
+  .btn-vyr { @apply btn bg-vyr text-cardink hover:bg-[#f2b93f]; }
+  .btn-good { @apply btn bg-goodd text-white hover:bg-[#0c6648]; }
+  .btn-ghost { @apply btn bg-night2 text-cloud hover:bg-night3; }
+  .btn-soft { @apply btn bg-[#DDE0F5] text-cardink hover:bg-[#cfd3ee]; }
+  .input { @apply w-full rounded-xl border border-line bg-night2 px-3.5 py-3 text-base text-cloud placeholder:text-mist/60 focus:border-xp focus:outline-none sm:text-sm; }
+  .label { @apply mb-1.5 block text-sm font-bold text-mist; }
+  .eyebrow { @apply font-display text-[12px] font-medium uppercase tracking-[.14em] text-mist; }
+  .panel { @apply rounded-2xl bg-night2 p-4; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-extrabold; }
+  .ticket { @apply relative rounded-[20px] bg-card p-4 text-cardink; }
+  .stub { @apply relative -mx-4 mt-3.5 flex items-center justify-between gap-3 border-t-2 border-dashed border-[#C3C8EA] px-4 pt-3; }
+  .notch { @apply absolute -top-[10px] h-[18px] w-[18px] rounded-full bg-night; }
 }
 
 @keyframes confetti-fall {
   0% { transform: translate3d(0, -10vh, 0) rotate(0); opacity: 1; }
   100% { transform: translate3d(var(--drift), 105vh, 0) rotate(var(--rot)); opacity: 0.9; }
 }
-.confetti-piece {
-  position: absolute; top: 0; border-radius: 2px;
-  animation-name: confetti-fall; animation-timing-function: cubic-bezier(.2,.6,.4,1); animation-fill-mode: forwards;
-}
-@keyframes float-up {
-  0% { opacity: 0; transform: translateY(8px) scale(.9); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-38px) scale(1.1); }
-}
+.confetti-piece { position: absolute; top: 0; border-radius: 2px; animation-name: confetti-fall; animation-timing-function: cubic-bezier(.2,.6,.4,1); animation-fill-mode: forwards; }
+@keyframes float-up { 0% { opacity: 0; transform: translateY(8px) scale(.9); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-38px) scale(1.1); } }
 .float-up { animation: float-up 1.6s ease-out forwards; }
 @keyframes coin-spin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
 .coin-spin { animation: coin-spin .7s ease-in-out; }
-@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
-.pop { animation: pop .3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
